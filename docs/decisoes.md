@@ -25,6 +25,7 @@ Estados: **aprovada** (Gustavo decidiu) · **base de trabalho** (em uso, pode se
 | 18 | 13/12/2026 | Pranchas EDM-ART-001 e EDM-ART-002 guardadas em `docs/art/`. Estado "selada" é passagem intacta e trancada, não desmoronada: vale o EDM-ART-002 sobre o quadro 5 do EDM-ART-001. | base de trabalho | Direção executiva |
 | 19 | 13/12/2026 | Pranchas EDM-ART-005 (Caelan, Lyara, rosto e visemas, materiais) guardadas em `docs/art/`, como referência, aguardando parecer de enredo e aprovação. Para modelagem, valem a prancha 1 para Caelan e a 2 para Lyara. | proposta | Direção executiva → enredo e Gustavo |
 | 20 | 13/12/2026 | Pranchas EDM-ART-004 guardadas em `docs/art/`, aguardando parecer e aprovação. Para modelar a roupa valem as pranchas 1 e 2 do EDM-ART-004 e do 005, que concordam; a prancha 3 vale só para a cabeça, a 4 só pela divisão em peças, a 5 e a 6 para pose, animação e câmera. Complementa a 19. | proposta | Direção executiva → enredo e Gustavo |
+| 21 | 13/12/2026 | Pranchas EDM-ART-003 (opções de design, duplas, expressões, encenação) guardadas em `docs/art/`. Pelos EDM-ART-004 e 005, Caelan segue a opção C e Lyara fica entre a B e a A/C; falta Gustavo confirmar as escolhas. | proposta | Direção executiva → Gustavo |
 
 ## Perguntas que o greybox precisa responder
 
