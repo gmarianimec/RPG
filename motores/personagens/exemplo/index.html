@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motor de personagens — exemplo</title>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"}}</script>
+<style>
+  html, body { margin: 0; height: 100%; background: #14161a; color: #d9dde3; font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; overflow: hidden; }
+  canvas { display: block; }
+  #legenda { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); max-width: calc(100vw - 32px); padding: 10px 16px; border-radius: 10px;
+    background: rgba(20, 22, 26, .9); border: 1px solid #30353e; font-size: 17px; }
+  #legenda:empty { display: none; }
+  #estado { position: fixed; left: 16px; top: 12px; color: #8a919c; }
+</style>
+</head>
+<body>
+<div id="estado">carregando o viajante…</div>
+<div id="legenda"></div>
+<script type="module">
+import * as THREE from 'three';
+import { carregarMotores } from '../carregar.js';
+
+await carregarMotores(['pessoa']);
+const { carregarPessoa } = await import('../avatar.js');
+const inst = await carregarPessoa('viajante', null, './');
+
+const r = new THREE.WebGLRenderer({ antialias: true });
+r.setPixelRatio(Math.min(2, devicePixelRatio)); r.setSize(innerWidth, innerHeight); r.toneMapping = THREE.ACESFilmicToneMapping; r.shadowMap.enabled = true;
+document.body.appendChild(r.domElement);
+const cena = new THREE.Scene(); cena.background = new THREE.Color(0x8fa6b8); cena.fog = new THREE.Fog(0x8fa6b8, 12, 30);
+cena.add(new THREE.HemisphereLight(0xffffff, 0x556644, 1.5));
+const sol = new THREE.DirectionalLight(0xffffff, 2.2); sol.position.set(3, 6, 4); sol.castShadow = true; sol.shadow.mapSize.set(1024, 1024); cena.add(sol);
+const chao = new THREE.Mesh(new THREE.CircleGeometry(14, 64), new THREE.MeshStandardMaterial({ color: 0x6f8a55, roughness: 1 }));
+chao.rotation.x = -Math.PI / 2; chao.receiveShadow = true; cena.add(chao);
+inst.root.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+cena.add(inst.root);
+const cam = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, 0.1, 60);
+addEventListener('resize', () => { r.setSize(innerWidth, innerHeight); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); });
+document.getElementById('estado').textContent = 'o viajante anda em volta, para, olha para você e fala';
+
+// uma frase com a boca por sílaba: [forma, duração em s]; o motor de falas (motores/falas) faz isso a partir do texto
+const A = { abre: 1, bico: 0, estica: 0.05, aperta: 0, morde: 0 }, E = { abre: 0.55, bico: 0, estica: 0.5, aperta: 0, morde: 0 },
+  O = { abre: 0.55, bico: 0.65, estica: 0, aperta: 0, morde: 0 }, M = { abre: 0, bico: 0, estica: 0, aperta: 1, morde: 0 },
+  V = { abre: 0.08, bico: 0, estica: 0, aperta: 0, morde: 1 }, I = { abre: 0.35, bico: 0, estica: 0.9, aperta: 0, morde: 0 }, Z = null;
+const FRASE = { texto: 'Olá! Bem-vindo. A estrada é longa, vamos?', silabas: [[O, .16], [A, .2], [Z, .28], [M, .08], [E, .14], [V, .07], [I, .14], [O, .16], [Z, .28],
+  [A, .16], [E, .12], [A, .14], [A, .14], [E, .14], [O, .14], [A, .16], [Z, .12], [V, .07], [A, .14], [M, .07], [O, .18], [Z, .4]] };
+
+let t = new URLSearchParams(location.search).has('falar') ? 7 : 0, ang = 0, fala = null, antes = performance.now();   // ?falar: começa parado, já falando
+let perto = 0;
+const boca = { abre: 0, bico: 0, estica: 0, aperta: 0, morde: 0 }, alvo = new THREE.Vector3();
+function quadro(agora) {
+  const dt = Math.min(0.05, (agora - antes) / 1000); antes = agora; t += dt;
+  const ciclo = t % 14;
+  let vel = 0;
+  if (ciclo < 7) {                                                        // anda em volta
+    vel = 1.2; ang += vel / 2.5 * dt;
+    inst.root.position.set(Math.cos(ang) * 2.5, 0, Math.sin(ang) * 2.5);
+    inst.root.rotation.y = -ang;                                          // frente = +z: tangente ao círculo
+    fala = null; document.getElementById('legenda').textContent = '';
+  } else {                                                                // para, vira para a câmera e fala
+    const y = Math.atan2(cam.position.x - inst.root.position.x, cam.position.z - inst.root.position.z);
+    inst.root.rotation.y += (y - inst.root.rotation.y) * Math.min(1, dt * 4);
+    if (!fala && ciclo > 7.6) { fala = { t: 0 }; document.getElementById('legenda').textContent = 'Viajante · ' + FRASE.texto; }
+  }
+  let forma = null;
+  if (fala) { fala.t += dt; let s = 0; for (const [f, d] of FRASE.silabas) { if (fala.t < s + d) { forma = f; break; } s += d; } if (fala.t > s) inst.sorrir(0.2, 0.6); }
+  const k = 1 - Math.exp(-dt / 0.03);
+  for (const n in boca) boca[n] += ((forma ? forma[n] : 0) - boca[n]) * k;
+  inst.falar(boca);
+  inst.root.getWorldPosition(alvo);
+  if (ciclo >= 7) inst.olharPara(cam.position);
+  inst.atualizar(dt, vel);
+  perto += ((ciclo >= 7 ? 1 : 0) - perto) * Math.min(1, dt * 1.5);              // falando: a câmera chega perto do rosto
+  cam.position.set(alvo.x * 0.35 + 3.2 - 1.9 * perto, 1.75 - 0.1 * perto, alvo.z * 0.35 + 4.6 - 2.6 * perto); cam.lookAt(alvo.x, 1.25 + 0.3 * perto, alvo.z);
+  r.render(cena, cam);
+  requestAnimationFrame(quadro);
+}
+requestAnimationFrame(quadro);
+window.__pronto = true;
+</script>
+</body>
+</html>
