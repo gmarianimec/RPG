@@ -14,7 +14,7 @@ num personagem do projeto: a prova de conceito vem depois do greybox.
 |---|---|---|
 | Corpo | Malha base do MakeHuman e três perfis: homem (1,75 m), mulher (1,64 m) e menina de ~7 anos (1,22 m). Só o homem tem ajuste de rosto jovem. | Caelan e Lyara cabem. **Idosos, meninos e adolescentes não existem** e exigem alvos novos. Isso pesa no EDM-ART-006. |
 | Proporção | Anatomia realista; ajustes de rosto por parâmetros. | Estilização leve (olhos e cabeça um pouco maiores) é provável, mas não verificada. Evitar proporções de mangá ou chibi. |
-| Altura relativa | Perfis padrão dão Lyara com 94% da altura de Caelan. As pranchas mostram 85 a 90%. | Proposta da direção de enredo: Caelan 180 cm, Lyara 160 cm (88,9%), aguardando Gustavo (decisão 25). |
+| Altura relativa | Perfis padrão dão Lyara com 94% da altura de Caelan. As pranchas mostram 85 a 90%. | Aprovado: Caelan 180 cm, Lyara 160 cm (88,9%) (decisão 28). |
 | Roupa | Camadas por peça: tronco, mangas, calças, calçados, acessórios, avental, botas. | Combina com a divisão em peças do EDM-ART-005. Para NPCs, pedir **peças trocáveis sobre o mesmo corpo**, não roupas inteiras únicas. |
 | Cabelo | Mechas em camadas (volume → forma → fios), descritas por dados, com tranças; por cima, centenas de cartões transparentes de fios. | **O pedido de volumes estilizados é atendido desligando as camadas de fios e de cartões.** A trança lateral de Lyara exige um penteado novo, mas o recurso existe. |
 | Material | PBR do three.js com contorno, cores lisas por peça e quase nenhuma textura de imagem. | **A aparência "pintada à mão" não existe hoje.** Exige texturas pintadas por peça ou um shader de pincelada. É a maior lacuna entre a arte e o motor. |
