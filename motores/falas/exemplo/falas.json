@@ -1,0 +1,4 @@
+[
+  { "quem": "Viajante", "texto": "Bom dia! [sorriso]Que bom que você chegou. A estrada até aqui é longa, e o vento não ajuda.",
+    "frases": [ { "e": "calma", "i": 0.5 }, { "e": "sorriso", "i": 0.7 }, { "e": "calma", "i": 0.6 } ] }
+]

@@ -1,0 +1,8 @@
+{
+  // tipos do motor, testes e exemplo: npx tsc -p motores/falas
+  // (o teste de equivalência fica de fora: usa node:fs, e o projeto não tem @types/node; o Vitest roda ele assim mesmo)
+  "extends": "../../tsconfig.json",
+  "compilerOptions": { "noEmit": true },
+  "include": ["*.d.ts", "testes", "exemplo"],
+  "exclude": ["testes/equivalencia.test.ts"]
+}

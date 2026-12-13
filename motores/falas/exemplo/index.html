@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motor de falas — exemplo</title>
+<link rel="stylesheet" href="../../../src/ui/estilo.css">
+<style>
+  body { display: block; }
+  main { max-width: 960px; margin: 0 auto; padding: 16px 16px 240px; display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr) 260px; }
+  @media (max-width: 720px) { main { grid-template-columns: 1fr; } }
+  #palco { background: var(--painel); border: 1px solid var(--borda); border-radius: 10px; min-height: 0; }
+  #rosto { width: 100%; aspect-ratio: 4 / 3; display: block; }
+  aside { display: flex; flex-direction: column; gap: 10px; }
+  aside p { margin: 0; color: var(--fraco); }
+  aside button { text-align: left; }
+  .bocas { display: grid; grid-template-columns: 64px 1fr; gap: 4px 8px; align-items: center; font-size: 12px; color: var(--fraco); }
+  .bocas i { display: block; height: 8px; background: var(--aberta); border-radius: 4px; width: 0; }
+  #log { margin: 0; padding-left: 18px; color: var(--fraco); font-size: 12px; }
+  .painel { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0, 0, 0, .6); z-index: 30; }
+  .painel > div { background: var(--painel); border: 1px solid var(--borda); border-radius: 12px; padding: 20px; max-width: 420px; margin: 16px; }
+</style>
+</head>
+<body>
+<header><h1>Motor de falas <small>exemplo · falas por evento, boca, retrato e voz gerada</small></h1></header>
+<main>
+  <div id="palco"><canvas id="rosto" width="640" height="480"></canvas></div>
+  <aside>
+    <p>Cada botão manda um evento do motor do greybox. A tabela de momentos escolhe a fala; a caixa só mostra.</p>
+    <button data-ev="sino">Evento: SinoTocado (respondeu)</button>
+    <button data-ev="sobrecarga">Evento: Sobrecarga</button>
+    <button data-ev="fim">Evento: Fim (selado)</button>
+    <button data-ev="sino2">Evento: SinoTocado de novo</button>
+    <div class="bocas" id="bocas"></div>
+    <ol id="log"></ol>
+  </aside>
+</main>
+<div class="painel" id="intro"><div>
+  <h2>Motor de falas</h2>
+  <p>O primeiro evento tem voz gerada pelo pipeline (Kokoro, offline); os outros seguem o relógio de sílabas. Clique, Enter ou Espaço avançam; Esc pula.</p>
+  <button id="comecar">Começar</button>
+</div></div>
+<script type="module" src="./exemplo.ts"></script>
+</body>
+</html>
