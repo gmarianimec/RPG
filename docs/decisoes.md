@@ -15,6 +15,13 @@ Estados: **aprovada** (Gustavo decidiu) · **base de trabalho** (em uso, pode se
 | 8 | 13/12/2026 | Estabilizar exige um operador em cada mundo ao mesmo tempo. É o desfecho em miniatura e a razão de os protagonistas se separarem. | proposta | Direção executiva → enredo |
 | 9 | 13/12/2026 | Formato visual: isométrico pré-renderizado pelo pipeline Blender do Metrópole, em vez de 3D em tempo real. | proposta | Direção executiva → Gustavo |
 | 10 | 13/12/2026 | Stack do protótipo: TypeScript, Vite, canvas, Vitest; motor determinístico por eventos. | base de trabalho | Direção executiva |
+| 11 | 13/12/2026 | Revê a 9. As direções executiva e de enredo favorecem 3D em tempo real com câmera controlada, diante dos motores da Brumar (pedidos 002 e 005). A escolha definitiva depende de avaliação visual e técnica desses motores. Se for adotada, a 10 muda só no desenho (three.js no lugar do canvas 2D); `src/motor` e os testes continuam. | proposta | Direção executiva e direção de enredo → Gustavo |
+| 12 | 13/12/2026 | Da Brumar aproveita-se a tecnologia, não a estética: esqueleto, animação, sincronia de boca e geração por ficha podem vir; personagens, proporções, materiais e acabamento são próprios deste jogo. | proposta | Direção de enredo → Gustavo |
+| 13 | 13/12/2026 | Falas no protótipo: só texto, sem voz; sem retratos no greybox; caixa de diálogo sobre a parte inferior do mapa (pedido 003). | base de trabalho | Direção executiva e direção de enredo |
+| 14 | 13/12/2026 | Do motor de personagens entra no máximo um personagem demonstrativo (pedido 002). | base de trabalho | Direção executiva e direção de enredo |
+| 15 | 13/12/2026 | Combate continua fora do escopo até o greybox ser testado; batalha e criaturas da Brumar não entram (confirma a 4; pedido 004). | base de trabalho | Direção executiva e direção de enredo |
+| 16 | 13/12/2026 | EDM-ART-002: três pranchas aprovadas como referência conceitual; pilar, sino e arco são os componentes para validar o pipeline de modelagem, depois do greybox. Os arquivos das pranchas ainda não estão no repositório. | proposta | Direção de enredo → direção executiva |
+| 17 | 13/12/2026 | Nenhuma discussão de formato, arte ou motor bloqueia o teste do greybox. | base de trabalho | Direção executiva e direção de enredo |
 
 ## Perguntas que o greybox precisa responder
 
