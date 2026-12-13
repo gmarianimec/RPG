@@ -1,7 +1,8 @@
 # EDM-ART-004 — Caelan e Lyara: turnaround, rosto, componentes, movimento e câmera
 
 **Origem:** estudos gerados pelo Gemini (apoio à direção de arte). **Recebido em:** 13/12/2026.
-**Estado:** referência conceitual, **aguardando parecer da direção de enredo e aprovação de Gustavo**.
+**Estado:** **consolidado no EDM-ART-005**, que é a referência prioritária. As pranchas 1, 2 e 3 serviram de base
+para ele; as 4, 5 e 6 ficam como referência de composição, gestos e câmera, não como desenho técnico.
 Não são assets nem renders reais. Imagens em 1024×576. Chegou depois do EDM-ART-005; o 003 não foi recebido.
 
 | Arquivo | Conteúdo |

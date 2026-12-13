@@ -26,6 +26,9 @@ Estados: **aprovada** (Gustavo decidiu) · **base de trabalho** (em uso, pode se
 | 19 | 13/12/2026 | Pranchas EDM-ART-005 (Caelan, Lyara, rosto e visemas, materiais) guardadas em `docs/art/`, como referência, aguardando parecer de enredo e aprovação. Para modelagem, valem a prancha 1 para Caelan e a 2 para Lyara. | proposta | Direção executiva → enredo e Gustavo |
 | 20 | 13/12/2026 | Pranchas EDM-ART-004 guardadas em `docs/art/`, aguardando parecer e aprovação. Para modelar a roupa valem as pranchas 1 e 2 do EDM-ART-004 e do 005, que concordam; a prancha 3 vale só para a cabeça, a 4 só pela divisão em peças, a 5 e a 6 para pose, animação e câmera. Complementa a 19. | proposta | Direção executiva → enredo e Gustavo |
 | 21 | 13/12/2026 | Pranchas EDM-ART-003 (opções de design, duplas, expressões, encenação) guardadas em `docs/art/`. Pelos EDM-ART-004 e 005, Caelan segue a opção C e Lyara fica entre a B e a A/C; falta Gustavo confirmar as escolhas. | proposta | Direção executiva → Gustavo |
+| 22 | 13/12/2026 | EDM-ART-005 é a referência prioritária dos protagonistas; os 003 e 004 ficam como histórico consolidado nele. Índice e roteiro EDM-ART-001 a 012 em `docs/art/LEIA-ME.md`. | proposta | Direção de enredo → Gustavo |
+| 23 | 13/12/2026 | A prova de conceito de personagem será Lyara, depois do teste do greybox. | base de trabalho | Direção executiva, por sugestão da direção de enredo |
+| 24 | 13/12/2026 | Limites do motor de personagens para os briefings de arte no pedido 006. Maior lacuna: o acabamento pintado à mão não existe no motor; idosos, meninos e adolescentes exigem corpos novos. | base de trabalho | Direção executiva |
 
 ## Perguntas que o greybox precisa responder
 

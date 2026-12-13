@@ -1,7 +1,7 @@
 # EDM-ART-003 — Caelan e Lyara: opções de design, duplas, expressões e encenação
 
 **Origem:** estudos gerados pelo Gemini (apoio à direção de arte). **Recebido em:** 13/12/2026.
-**Estado:** referência conceitual, **aguardando parecer da direção de enredo e aprovação de Gustavo**.
+**Estado:** **consolidado no EDM-ART-005**, que é a referência prioritária. Fica como histórico da exploração.
 Imagens em 1024×576. É a etapa de exploração; os EDM-ART-004 e 005 são a convergência.
 
 | Arquivo | Conteúdo |

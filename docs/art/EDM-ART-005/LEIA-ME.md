@@ -1,7 +1,8 @@
 # EDM-ART-005 — Caelan e Lyara: modelo de produção, rosto e materiais
 
 **Origem:** estudos gerados pelo Gemini (apoio à direção de arte). **Recebido em:** 13/12/2026.
-**Estado:** referência conceitual, **aguardando parecer da direção de enredo e aprovação de Gustavo**.
+**Estado:** **referência prioritária dos protagonistas** para a primeira modelagem (relatório integrado da direção
+de enredo, 13/12/2026), sujeita à aprovação de Gustavo. Substitui os EDM-ART-003 e 004 em caso de divergência.
 Não são assets, nem prova de geometria consistente entre vistas. Imagens em 1024×576.
 Os EDM-ART-003 e 004 não foram recebidos neste repositório.
 
@@ -11,6 +12,21 @@ Os EDM-ART-003 e 004 não foram recebidos neste repositório.
 | `prancha-2-lyara.jpg` | Lyara (Vaelora): A-pose frente, lateral e costas, rosto, volumes do cabelo com trança, ferramentas (chave hidráulica, cinto de utilidades, peça de bronze). |
 | `prancha-3-rosto-e-visemas.jpg` | Para os dois: 8 expressões e 7 visemas (A, E, I, O, U, M/B/P, F/V). |
 | `prancha-4-materiais.jpg` | Pele, cabelo, linho, couro, bronze com pátina, tecidos tingidos, desgaste e costuras; cada um dividido entre o que é pintura de textura e o que é geometria. |
+
+## Descrição da direção de enredo
+
+- **Caelan:** jovem que cuida de caminhos, pontes e estruturas da comunidade. Quer conhecer o mundo, mas
+  pertence a uma comunidade tradicional e tem responsabilidades ali. Não deve parecer guerreiro lendário
+  nem herói predestinado.
+- **Lyara:** jovem técnica de mecanismos hidráulicos e estruturas. Suas competências a levam a explorar,
+  mas ela deseja estabilidade, família e pertencimento.
+- **Animação:** Caelan tende à espontaneidade e à improvisação; Lyara à observação e ao planejamento. Os
+  dois precisam mostrar humor, insegurança, afeto, determinação e vulnerabilidade. Animações-base
+  compartilhadas, com variações de postura, ritmo e gesto.
+- **Modelagem:** geometria para o que muda silhueta, volume ou interação; textura para detalhe fino,
+  desgaste, pigmento e ornamento. Cabelo em volumes e mechas esculpidas, não em fios.
+- **Inconsistências conhecidas:** faixas das pernas e botas; resolver na modelagem.
+- O personagem visual não deve fixar antes da hora o comportamento, que a direção de enredo ainda desenvolve.
 
 ## Correspondência com o motor de falas (pedido 003)
 
