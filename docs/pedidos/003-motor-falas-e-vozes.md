@@ -62,7 +62,7 @@ de devolver um novo.
 | **Entra como está** | Falas por evento, sílabas, boca, escrita, páginas, marcas, emoção e o tocador de voz. |
 | **Precisa de adaptação** | A tabela de momentos depende das falas do pedido 001. A caixa de diálogo de exemplo precisa da paleta e da fonte de `estilo.css`. |
 | **Retratos** | Na origem, os atlas eram recortados de artes geradas. Aqui isso conflita com a regra "Gemini é referência, não asset", então o atlas precisa de outra fonte: desenho próprio ou render do gerador (pedido 002), o que combina com a decisão 9. Até lá, o exemplo desenha um rosto em código. |
-| **Voz** | A voz é sintetizada (Kokoro, licença Apache 2.0, roda offline). Serve para protótipo; para o produto final, a qualidade é decisão sua. Estimativa: 40 falas de ~4 s ocupam menos de 1 MB entre `.webm` e `.mp3`. |
+| **Voz** | A voz é sintetizada (Kokoro, licença Apache 2.0, roda offline). Serve para protótipo; para o produto final, a qualidade é decisão sua. Medido no exemplo: 6,3 s de fala dão 51 kB entre `.webm` e `.mp3` (~8 kB/s), com todas as sílabas alinhadas. 40 falas de ~4 s dariam ~1,3 MB, ou ~0,5 MB só com `.webm`. |
 | **Decisões 4, 9 e 10** | Nenhum conflito. |
 
 ## O que preciso decidir
