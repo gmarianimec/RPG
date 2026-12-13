@@ -22,6 +22,7 @@ Estados: **aprovada** (Gustavo decidiu) · **base de trabalho** (em uso, pode se
 | 15 | 13/12/2026 | Combate continua fora do escopo até o greybox ser testado; batalha e criaturas da Brumar não entram (confirma a 4; pedido 004). | base de trabalho | Direção executiva e direção de enredo |
 | 16 | 13/12/2026 | EDM-ART-002: três pranchas aprovadas como referência conceitual; pilar, sino e arco são os componentes para validar o pipeline de modelagem, depois do greybox. Os arquivos das pranchas ainda não estão no repositório. | proposta | Direção de enredo → direção executiva |
 | 17 | 13/12/2026 | Nenhuma discussão de formato, arte ou motor bloqueia o teste do greybox. | base de trabalho | Direção executiva e direção de enredo |
+| 18 | 13/12/2026 | Pranchas EDM-ART-001 e EDM-ART-002 guardadas em `docs/art/`. Estado "selada" é passagem intacta e trancada, não desmoronada: vale o EDM-ART-002 sobre o quadro 5 do EDM-ART-001. | base de trabalho | Direção executiva |
 
 ## Perguntas que o greybox precisa responder
 
