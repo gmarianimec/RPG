@@ -2,7 +2,7 @@
 
 **Origem:** estudos gerados pelo Gemini (apoio à direção de arte). **Recebido em:** 13/12/2026.
 **Estado:** **referência prioritária dos protagonistas** para a primeira modelagem (relatório integrado da direção
-de enredo, 13/12/2026), sujeita à aprovação de Gustavo. Substitui os EDM-ART-003 e 004 em caso de divergência.
+de enredo, 13/12/2026), **aprovada por Gustavo** (decisão 32), com flexibilidade para ajustes técnicos na modelagem. Substitui os EDM-ART-003 e 004 em caso de divergência.
 Não são assets, nem prova de geometria consistente entre vistas. Imagens em 1024×576.
 Os EDM-ART-003 e 004 não foram recebidos neste repositório.
 
