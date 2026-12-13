@@ -1,0 +1,28 @@
+# Registro de decisões
+
+Estados: **aprovada** (Gustavo decidiu) · **base de trabalho** (em uso, pode ser revista) ·
+**proposta** (aguarda decisão). Só acrescentar; decisão revista ganha linha nova que cita a antiga.
+
+| # | Data | Decisão | Estado | Origem |
+|---|---|---|---|---|
+| 1 | 12/12/2026 | Premissa, Segunda Ruptura e desfecho agridoce com os sinos. | aprovada | Masterplan v1.0 |
+| 2 | 13/12/2026 | Papéis: Gustavo produtor, Claude Code direção executiva, ChatGPT direção de enredo, Gemini apoio de arte. | aprovada | Gustavo |
+| 3 | 13/12/2026 | Projeto em repositório próprio (`gmarianimec/RPG`), separado do Metrópole. | aprovada | Gustavo |
+| 4 | 13/12/2026 | O greybox do Entrelaçamento vem antes da especificação de combate e de novo lore. | base de trabalho | Direção executiva |
+| 5 | 13/12/2026 | Dois mundos são duas grades com as mesmas coordenadas; as leis V, VII, VIII, IX e X são regras do motor (ver README). | base de trabalho | Direção executiva |
+| 6 | 13/12/2026 | Cosmologia da dobra: o mundo original foi dobrado, não duplicado; correspondência é quais pontos se tocam. | proposta | Direção executiva → enredo |
+| 7 | 13/12/2026 | Sinal e matéria: um sino só destrava mecanismo que já tem força local do outro lado. | proposta | Direção executiva → enredo |
+| 8 | 13/12/2026 | Estabilizar exige um operador em cada mundo ao mesmo tempo. É o desfecho em miniatura e a razão de os protagonistas se separarem. | proposta | Direção executiva → enredo |
+| 9 | 13/12/2026 | Formato visual: isométrico pré-renderizado pelo pipeline Blender do Metrópole, em vez de 3D em tempo real. | proposta | Direção executiva → Gustavo |
+| 10 | 13/12/2026 | Stack do protótipo: TypeScript, Vite, canvas, Vitest; motor determinístico por eventos. | base de trabalho | Direção executiva |
+
+## Perguntas que o greybox precisa responder
+
+1. O jogador entende os dois mundos, os sinos e as passagens sem explicação longa?
+2. Trocar de personagem é decisão ou burocracia? (O relatório de fim de partida conta as trocas.)
+3. O limite de duas conexões gera dilema, ou há uma ordem obviamente certa?
+4. Ver os dois mundos lado a lado ajuda ou tira a descoberta? (Tecla V alterna.)
+5. Dá vontade de jogar de novo para tentar outro desfecho?
+
+Os números de `ajuste.ts` são um primeiro palpite, calibrado só por roteiros automáticos:
+dois objetivos e estabilização custam cerca de 215 ações no melhor caminho; a deriva estoura em 400.

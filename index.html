@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entre Dois Mundos — greybox da Estação</title>
+<meta name="claude:search" content="Protótipo greybox de um jogo de enigma em dois mundos sobrepostos. O jogador alterna entre dois personagens, toca sinos que destravam portões no outro mundo, abre e sela passagens e decide o que preservar antes que a deriva cause uma colisão. Visual de blocos simples, vista de cima, com os dois mapas lado a lado.">
+<link rel="stylesheet" href="./src/ui/estilo.css">
+</head>
+<body>
+<header>
+  <h1>Entre Dois Mundos <small>greybox · A Estação</small></h1>
+  <div class="hud">
+    <div class="medidor" title="Quando encher, os mundos colidem">
+      <span>Deriva</span><div class="barra"><i id="deriva"></i></div><b id="derivaTxt"></b>
+    </div>
+    <div class="conexoes"><span>Conexões</span> <b id="nAbertas"></b><span id="chips"></span></div>
+    <div class="objetivos" id="objetivos"></div>
+  </div>
+</header>
+<main>
+  <div id="palco"><canvas id="tela"></canvas></div>
+  <aside>
+    <div id="vez"></div>
+    <div id="ancora" hidden>
+      <p>Junto da Âncora:</p>
+      <button id="btEstabilizar"></button>
+      <button id="btBruta">Selagem bruta — fecha tudo e encerra</button>
+    </div>
+    <div class="acoes">
+      <button id="btAlternar">Trocar personagem <kbd>Tab</kbd></button>
+      <button id="btAtravessar">Atravessar <kbd>Espaço</kbd></button>
+      <button id="btSelar">Selar passagem <kbd>X</kbd></button>
+      <button id="btEsperar">Esperar <kbd>.</kbd></button>
+      <button id="btDesfazer">Desfazer <kbd>Z</kbd></button>
+      <button id="btMundo">Ver um mundo só <kbd>V</kbd></button>
+      <button id="btReiniciar">Recomeçar</button>
+    </div>
+    <div class="dpad">
+      <button data-dir="n">▲</button>
+      <div><button data-dir="o">◀</button><button data-dir="s">▼</button><button data-dir="l">▶</button></div>
+    </div>
+    <ol id="log" aria-live="polite"></ol>
+    <details class="legenda">
+      <summary>Legenda</summary>
+      <ul>
+        <li><b class="g sino">x</b> Sino — o sinal destrava o portão de mesma letra <em>no outro mundo</em></li>
+        <li><b class="g portao">X</b> Portão</li>
+        <li><b class="g alav">1</b> Alavanca — arma um lado da passagem; ela só abre com os dois lados armados</li>
+        <li><b class="g pass">a</b> Passagem — P Ponte · a Comercial · b Residencial · c Arqueológica</li>
+        <li><b class="g placa">o</b> Placa — os dois precisam pisar ao mesmo tempo</li>
+        <li><b class="g evac">E</b> Evacuação · <b class="g insc">I</b> Inscrição (só Lyara lê) · <b class="g anc">A</b> Âncora</li>
+      </ul>
+    </details>
+  </aside>
+</main>
+
+<div class="painel" id="intro">
+  <div>
+    <h2>A Estação</h2>
+    <p>Dois mundos ocupam o mesmo lugar. <b class="c">Caelan</b> está em Elyndor, <b class="l">Lyara</b> em Vaelora. A Âncora desta região sustenta <b>duas</b> passagens abertas — e a Ponte já é uma delas.</p>
+    <p>Há três coisas que valem a pena aqui: os <b>suprimentos</b> da câmara comercial, as <b>famílias</b> presas no abrigo e o <b>conhecimento</b> gravado na ruína. A deriva não espera por tudo.</p>
+    <p>Abrir uma terceira passagem sobrecarrega a rede. Selar uma passagem é para sempre. No fim, junto da Âncora, vocês escolhem como encerrar.</p>
+    <p class="teclas">Setas ou WASD movem (esbarrar usa) · <kbd>Tab</kbd> troca · <kbd>Espaço</kbd> atravessa · <kbd>X</kbd> sela · <kbd>Z</kbd> desfaz · toque no mapa para andar</p>
+    <button id="btComecar">Começar</button>
+  </div>
+</div>
+<div class="painel" id="fim" hidden>
+  <div>
+    <h2 id="fimTitulo"></h2>
+    <div id="fimTexto"></div>
+    <textarea id="relatorio" readonly rows="7" aria-label="Relatório da partida"></textarea>
+    <div class="linha">
+      <button id="btCopiar">Copiar relatório</button>
+      <button id="btDeNovo">Jogar de novo</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="./src/main.ts"></script>
+</body>
+</html>

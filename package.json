@@ -1,0 +1,18 @@
+{
+  "name": "entre-dois-mundos",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "description": "Entre Dois Mundos — greybox do protótipo A Ponte dos Sinos",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "vite": "^6.3.0",
+    "vitest": "^3.0.0"
+  }
+}
