@@ -1,4 +1,5 @@
 import { AJUSTE } from './motor/ajuste';
+import { proximaDica } from './motor/dicas';
 import { ESTACAO } from './motor/mapas';
 import {
   abertas, aplicar, caminho, celulaEm, criarEstado, familiasSalvas, impedimentoEstabilizar,
@@ -20,6 +21,10 @@ let vista: Vista = { quadros: {} };
 let fila: Dir[] = [];
 let relogioFila = 0;
 let confirmar: { que: 'selar' | 'bruta'; ate: number } | null = null;
+/** Dicas pedidas na partida. Desfazer não apaga: o pedido aconteceu. */
+let dicas: { chave: string; nivel: number; acao: number }[] = [];
+let dicaAberta: { chave: string; nivel: number } | null = null;
+const NIVEL = ['independente', 'contextual', 'orientado'];
 
 // ------------------------------------------------------------------ comandos
 
@@ -98,10 +103,39 @@ function reiniciar(): void {
   historico = [];
   comandos = [];
   confirmar = null;
+  dicas = [];
+  dicaAberta = null;
   $('log').replaceChildren();
   $('fim').hidden = true;
   dizer('Caelan está em Elyndor; Lyara, em Vaelora. A Ponte está aberta.', '');
   atualizar();
+}
+
+// ------------------------------------------------------------------ dicas (só quando pedidas)
+
+/** Cada pedido na mesma situação sobe um nível; situação nova recomeça do nível 1. */
+function pedirDica(): void {
+  pararFila();
+  const d = proximaDica(estado);
+  if (!d) return;
+  const nivel = dicaAberta?.chave === d.chave ? Math.min(dicaAberta.nivel + 1, 3) : 1;
+  if (dicaAberta?.chave === d.chave && dicaAberta.nivel === 3) { mostrarDica(); return; } // já no último: não conta de novo
+  dicaAberta = { chave: d.chave, nivel };
+  dicas.push({ chave: d.chave, nivel, acao: estado.acoes });
+  mostrarDica();
+}
+
+function mostrarDica(): void {
+  const d = proximaDica(estado);
+  // a situação mudou desde o pedido: a dica antiga sai de cena
+  if (!d || !dicaAberta || d.chave !== dicaAberta.chave) dicaAberta = null;
+  $('dica').hidden = !dicaAberta;
+  const bt = $('btDica');
+  bt.firstChild!.textContent = dicaAberta && dicaAberta.nivel < 3 ? 'Dica mais detalhada ' : 'Pedir dica ';
+  $<HTMLButtonElement>('btDica').disabled = !!estado.fim || (dicaAberta?.nivel === 3);
+  if (!dicaAberta || !d) return;
+  $('dicaNivel').textContent = `Dica ${dicaAberta.nivel}/3 — ${NIVEL[dicaAberta.nivel - 1]}`;
+  $('dicaTexto').textContent = d.textos[dicaAberta.nivel - 1];
 }
 
 // ------------------------------------------------------------------ andar por toque
@@ -212,6 +246,16 @@ function atualizar(): void {
     bt.textContent = imp ? `Estabilizar — ${RECUSA[imp]}` : 'Estabilizar — mantém as passagens abertas';
     $('btBruta').classList.toggle('confirma', confirmar?.que === 'bruta');
   }
+  mostrarDica();
+}
+
+function linhaDicas(): string {
+  if (!dicas.length) return 'dicas solicitadas: 0 · nível de auxílio: nenhum';
+  const por = [1, 2, 3].map((n) => dicas.filter((d) => d.nivel === n).length);
+  const max = Math.max(...dicas.map((d) => d.nivel));
+  const situacoes = new Set(dicas.map((d) => d.chave)).size;
+  return `dicas solicitadas: ${dicas.length} (independente ${por[0]}, contextual ${por[1]}, orientado ${por[2]}) · nível máximo: ${NIVEL[max - 1]} · situações: ${situacoes} · primeira na ação ${dicas[0].acao}\n` +
+    `dicas em ordem: ${dicas.map((d) => `${d.chave}@${d.acao}:${d.nivel}`).join(' ')}`;
 }
 
 function mostrarFim(): void {
@@ -227,6 +271,7 @@ function mostrarFim(): void {
     `fim: ${r.fim} · ações: ${r.acoes} · deriva: ${estado.deriva}/${AJUSTE.derivaMax} · trocas de personagem: ${trocas}`,
     `suprimentos: ${r.suprimentos ? 'sim' : 'não'} · famílias: ${r.familiasSalvas}/${r.familiasTotal} · conhecimento: ${r.conhecimento ? 'sim' : 'não'}`,
     `passagens: ${(['P', 'a', 'b', 'c'] as IdPassagem[]).map((id) => `${PASSAGEM[id]}=${estado.passagens[id].estado}`).join(', ')}`,
+    linhaDicas(),
     `protagonistas: ${r.juntos ? 'juntos em ' + MUNDO[r.juntos] : 'separados'}${r.podemSeReencontrar ? '' : ' (sem passagem)'}`,
     `ajuste: capacidade ${AJUSTE.capacidade}, derivaMax ${AJUSTE.derivaMax}, taxa ${AJUSTE.taxaDeriva.join('/')}, evacuação ${AJUSTE.ticksEvacuacao}`,
   ].join('\n');
@@ -253,6 +298,7 @@ window.addEventListener('keydown', (ev) => {
     case 'x': selar(); break;
     case '.': executar({ t: 'esperar' }); break;
     case 'v': soUm = !soUm; atualizar(); break;
+    case 'h': pedirDica(); break;
   }
 });
 
@@ -268,6 +314,7 @@ clique('btDeNovo', reiniciar);
 clique('btEstabilizar', () => executar({ t: 'estabilizar' }));
 clique('btBruta', () => comConfirmacao('bruta', { t: 'selagemBruta' }, 'A selagem bruta fecha tudo e encerra. Repita para confirmar.'));
 clique('btComecar', comecar);
+clique('btDica', pedirDica);
 clique('btCopiar', () => {
   const area = $<HTMLTextAreaElement>('relatorio');
   area.select();
@@ -288,4 +335,4 @@ window.addEventListener('resize', atualizar);
 reiniciar();
 
 // gancho para testes de navegador e para reproduzir partidas pelo console
-Object.assign(window, { __jogo: { estado: () => estado, comandos: () => comandos, executar } });
+Object.assign(window, { __jogo: { estado: () => estado, comandos: () => comandos, dicas: () => dicas, dica: () => proximaDica(estado), executar } });

@@ -15,6 +15,7 @@ momentos importantes. Formato definitivo pendente (decisão 11).
 | [EDM-ART-004](EDM-ART-004/) | Preparação para modelagem | Consolidado no 005 |
 | [EDM-ART-005](EDM-ART-005/) | Padronização dos protagonistas | **Referência prioritária** |
 | [EDM-ART-006](EDM-ART-006/) | População e NPCs modulares | Briefing emitido |
+| [EDM-ART-006B](EDM-ART-006B/) | Gramática ornamental ancestral | Referência disponível; famílias 01 + 04 |
 | EDM-ART-007 | Objetos cotidianos e mobiliário | Pendente |
 | EDM-ART-008 | Iluminação e atmosfera emocional | Pendente |
 | EDM-ART-009 | Vegetação e elementos naturais | Pendente |

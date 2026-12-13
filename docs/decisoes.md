@@ -29,6 +29,9 @@ Estados: **aprovada** (Gustavo decidiu) · **base de trabalho** (em uso, pode se
 | 22 | 13/12/2026 | EDM-ART-005 é a referência prioritária dos protagonistas; os 003 e 004 ficam como histórico consolidado nele. Índice e roteiro EDM-ART-001 a 012 em `docs/art/LEIA-ME.md`. | proposta | Direção de enredo → Gustavo |
 | 23 | 13/12/2026 | A prova de conceito de personagem será Lyara, depois do teste do greybox. | base de trabalho | Direção executiva, por sugestão da direção de enredo |
 | 24 | 13/12/2026 | Limites do motor de personagens para os briefings de arte no pedido 006. Maior lacuna: o acabamento pintado à mão não existe no motor; idosos, meninos e adolescentes exigem corpos novos. | base de trabalho | Direção executiva |
+| 25 | 13/12/2026 | Protagonistas: Caelan com 24 anos e 180 cm, Lyara com 23 anos e 160 cm (razão 88,9%, dentro da faixa das pranchas). | proposta | Direção de enredo → Gustavo |
+| 26 | 13/12/2026 | Dicas no greybox: opcionais, sob pedido (botão ou H), em três níveis por situação (independente, contextual, orientado); nunca aparecem sozinhas. O relatório registra quantas dicas foram pedidas, de que nível e em que ação, além de ações, trocas, objetivos e estado das passagens. Dificuldade de entender é dado do teste, não defeito a esconder. | base de trabalho | Direção de enredo → direção executiva |
+| 27 | 13/12/2026 | EDM-ART-006B (gramática ornamental) guardado em `docs/art/`. Famílias 01 (degraus) e 04 (canais) como ornamento próprio no lugar da grega; nos frisos longos, usar a síntese das duas, porque a 01 sozinha ainda lembra meandro. Os níveis de relevo da prancha 6 são a regra de produção. Âncora em esfera armilar e "civilização ancestral comum" ficam como hipótese até parecer de enredo. | proposta | Direção executiva → enredo e Gustavo |
 
 ## Perguntas que o greybox precisa responder
 
