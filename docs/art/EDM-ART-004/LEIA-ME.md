@@ -35,5 +35,5 @@ As outras divergem delas:
   é o enquadramento mais difícil de atingir em tempo real.
 - **Escala relativa:** nas pranchas 5 e 6 Lyara tem cerca de 85 a 90% da altura de Caelan. Ainda falta
   a altura em medida.
-- **Rótulo ainda trocado** em relação ao EDM-ART-005: aqui o compasso aparece corretamente nomeado na
-  prancha 4.
+- **O rótulo trocado do EDM-ART-005 se resolve aqui:** na prancha 4, o compasso e o broche de bronze
+  aparecem com os nomes certos.
