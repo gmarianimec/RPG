@@ -31,7 +31,12 @@ num personagem do projeto: a prova de conceito vem depois do greybox.
    Idade e porte fora disso devem vir marcados como "exige corpo novo".
 5. **Materiais desenhados como pintura sobre forma simples:** pinceladas e gradientes que caibam numa
    textura, não relevo fino que exija geometria.
-6. **Um motivo ornamental próprio** no lugar da grega (EDM-ART-001 e 002).
+6. **Um motivo ornamental próprio** no lugar da grega (EDM-ART-001 e 002): as famílias 01 e 04 do
+   EDM-ART-006B, combinadas nos frisos longos.
+7. **Nível técnico pré-industrial** (decisão 30): engrenagens, bombas manuais, roscas, válvulas artesanais
+   e instrumentos de medição valem, desde que pareçam feitos à mão. Nada com aparência industrial atual,
+   nada de eletricidade, motor a combustão ou peça de produção em massa. A tecnologia das Âncoras é outra
+   categoria e fica em aberto.
 
 ## Prova de conceito de personagem
 

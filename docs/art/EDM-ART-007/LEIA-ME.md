@@ -33,7 +33,8 @@
   ânforas, o conjunto lembra cerâmica greco-romana. O próximo briefing deve pedir o ornamento 01 + 04 do 006B.
 - **Possíveis anacronismos na prancha 3:** a chave de boca, o nível de bolha, os parafusos de rosca, a bomba
   manual e os registros de bronze. Talvez convenham a Vaelora (engenharia), mas o nível técnico de cada mundo
-  é decisão de enredo. Até lá, ficam como referência solta.
+  é decisão de enredo. **Resolvido pela decisão 30:** os mecanismos valem; o que deve mudar é o acabamento
+  com cara de fábrica (a chave de boca e o nível de bolha atuais).
 - **Na prancha 3, algumas legendas estão trocadas ou corrompidas** ("Espiga e Fur" sob um martelo; uma chave
   inglesa entre as juntas). Vale o desenho, não o rótulo (restrição 3 do pedido 006).
 - **Escopo:** são mais de cem objetos. Nenhum entra antes do greybox e da prova de conceito da Lyara. Quando
