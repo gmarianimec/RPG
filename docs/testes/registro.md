@@ -29,3 +29,18 @@ Mudança (3ª publicação, decisão 33):
 - a introdução diz que cada objetivo fica numa área colorida.
 
 A sequência da solução continua escondida.
+
+### 14/12/2026 — 2ª partida do produtor (3ª publicação, câmaras marcadas)
+
+Relatório: colisão, 251 ações, 22 trocas, **nenhuma dica**. Famílias 12/12, conhecimento sim, suprimentos não.
+Abriu b@138 e c@202; sobrecarga a partir da ação 202; 6 travessias; **não selou nada**; não desfez.
+
+Leitura da direção executiva:
+- **A marcação das câmaras funcionou.** Passou de nenhum objetivo para dois, sem dica.
+- **A colisão veio de não selar.** Até a ação 202 a deriva subia 1 por ação. Ao abrir c com b ainda aberta
+  (a evacuação já tinha terminado por volta da ação 190), a deriva passou a subir 4 por ação e estourou cerca de
+  50 ações depois. Ele já tinha o conhecimento na ação ~214. Selando b ali, sobravam cerca de 150 ações para
+  estabilizar. E com três passagens abertas a Âncora recusa a estabilização de qualquer jeito.
+- **Em duas partidas, selar nunca foi usado.** A pergunta 3 ("o limite gera dilema?") ainda não tem resposta,
+  porque o jogador não chegou a ver selar como opção.
+- Foram 138 ações até a primeira passagem aberta: exploração longa, mas dentro do orçamento.
