@@ -23,6 +23,9 @@ let relogioFila = 0;
 let confirmar: { que: 'selar' | 'bruta'; ate: number } | null = null;
 /** Dicas pedidas na partida. Desfazer não apaga: o pedido aconteceu. */
 let dicas: { chave: string; nivel: number; acao: number }[] = [];
+/** O que o jogador fez de fato, para o relatório. Como as dicas, desfazer não apaga. */
+const marcasVazias = () => ({ abriu: [] as string[], atravessou: [] as string[], sobrecarga: [] as number[], selou: [] as string[], maxAbertas: 1, desfeitos: 0 });
+let marcas = marcasVazias();
 let dicaAberta: { chave: string; nivel: number } | null = null;
 const NIVEL = ['independente', 'contextual', 'orientado'];
 
@@ -44,6 +47,13 @@ function executar(cmd: Comando, daFila = false): boolean {
 }
 
 function reagir(ev: Evento): void {
+  const t = estado.acoes;
+  switch (ev.t) {
+    case 'PassagemAberta': marcas.abriu.push(`${ev.id}@${t}`); marcas.maxAbertas = Math.max(marcas.maxAbertas, ev.abertas); break;
+    case 'Atravessou': marcas.atravessou.push(`${ev.id}${ev.de}>${ev.para}@${t}`); break;
+    case 'Sobrecarga': marcas.sobrecarga.push(t); break;
+    case 'PassagemSelada': marcas.selou.push(`${ev.id}@${t}`); break;
+  }
   const linha = narrar(ev);
   if (linha) dizer(...linha);
   switch (ev.t) {
@@ -89,6 +99,7 @@ function desfazer(): void {
   pararFila();
   const anterior = historico.pop();
   if (!anterior) return;
+  marcas.desfeitos++;
   // tira do registro tudo até (e incluindo) o último comando que gastou tempo
   while (comandos.length && comandos.pop()!.t === 'alternar') { /* segue */ }
   estado = anterior;
@@ -104,6 +115,7 @@ function reiniciar(): void {
   comandos = [];
   confirmar = null;
   dicas = [];
+  marcas = marcasVazias();
   dicaAberta = null;
   $('log').replaceChildren();
   $('fim').hidden = true;
@@ -272,6 +284,8 @@ function mostrarFim(): void {
     `suprimentos: ${r.suprimentos ? 'sim' : 'não'} · famílias: ${r.familiasSalvas}/${r.familiasTotal} · conhecimento: ${r.conhecimento ? 'sim' : 'não'}`,
     `passagens: ${(['P', 'a', 'b', 'c'] as IdPassagem[]).map((id) => `${PASSAGEM[id]}=${estado.passagens[id].estado}`).join(', ')}`,
     linhaDicas(),
+    `passagens abertas: ${marcas.abriu.join(' ') || 'nenhuma'} · máximo simultâneo: ${marcas.maxAbertas} · sobrecarga a partir da ação: ${marcas.sobrecarga.join(', ') || 'nunca'}`,
+    `travessias: ${marcas.atravessou.length} (${marcas.atravessou.join(' ') || '—'}) · selou: ${marcas.selou.join(' ') || 'nada'} · desfez: ${marcas.desfeitos}`,
     `protagonistas: ${r.juntos ? 'juntos em ' + MUNDO[r.juntos] : 'separados'}${r.podemSeReencontrar ? '' : ' (sem passagem)'}`,
     `ajuste: capacidade ${AJUSTE.capacidade}, derivaMax ${AJUSTE.derivaMax}, taxa ${AJUSTE.taxaDeriva.join('/')}, evacuação ${AJUSTE.ticksEvacuacao}`,
   ].join('\n');
