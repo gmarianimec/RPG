@@ -7,8 +7,8 @@ import {
 } from './motor/motor';
 import type { Comando, Dir, Estado, Evento, IdPassagem, Mundo } from './motor/tipos';
 import { destravarAudio, som, tocarSino } from './ui/audio';
-import { desenhar, type Vista } from './ui/desenho';
-import { epilogo, MUNDO, narrar, NOME, PASSAGEM, RECUSA, type Tom } from './ui/narrar';
+import { camarasDe, COR_OBJETIVO, desenhar, type Vista } from './ui/desenho';
+import { AO_ENTRAR, epilogo, MUNDO, narrar, NOME, PASSAGEM, RECUSA, type Tom } from './ui/narrar';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const tela = $<HTMLCanvasElement>('tela');
@@ -61,7 +61,13 @@ function reagir(ev: Evento): void {
     case 'PassagemAberta': som('abre'); break;
     case 'Sobrecarga': som('sobrecarga'); break;
     case 'PassagemSelada': som('sela'); break;
-    case 'Atravessou': som('atravessa'); break;
+    case 'Atravessou': {
+      som('atravessa');
+      const p = estado.pers[ev.quem];
+      const cam = camarasDe(ESTACAO).find((c) => c.mundo === p.mundo && c.celulas.some((q) => q.x === p.x && q.y === p.y));
+      if (cam) dizer(AO_ENTRAR[cam.objetivo], 'forte');
+      break;
+    }
     case 'SuprimentosGarantidos': case 'ConhecimentoObtido': case 'EvacuacaoConcluida': som('bom'); break;
     case 'Fim': if (ev.tipo === 'colisao') som('colisao'); mostrarFim(); break;
   }
@@ -222,12 +228,14 @@ function atualizar(): void {
   }));
 
   const ev = estado.evacuacao;
-  const obj = (txt: string, cls: string) => { const s = document.createElement('span'); s.textContent = txt; s.className = cls; return s; };
+  const obj = (txt: string, cls: string, cor: string) => {
+    const s = document.createElement('span'); s.textContent = txt; s.className = cls; s.style.borderBottom = `2px solid ${cor}`; return s;
+  };
   $('objetivos').replaceChildren(
-    obj(`${estado.suprimentos ? '✓' : '○'} Suprimentos`, estado.suprimentos ? 'ok' : ''),
+    obj(`${estado.suprimentos ? '✓' : '○'} Suprimentos`, estado.suprimentos ? 'ok' : '', COR_OBJETIVO.suprimentos),
     obj(`${ev.progresso >= AJUSTE.ticksEvacuacao ? '✓' : ev.interrompida ? '✕' : '○'} Famílias ${familiasSalvas(estado)}/${AJUSTE.familias}`,
-      ev.progresso >= AJUSTE.ticksEvacuacao ? 'ok' : ev.interrompida ? 'perdido' : ''),
-    obj(`${estado.conhecimento ? '✓' : '○'} Conhecimento`, estado.conhecimento ? 'ok' : ''),
+      ev.progresso >= AJUSTE.ticksEvacuacao ? 'ok' : ev.interrompida ? 'perdido' : '', COR_OBJETIVO.familias),
+    obj(`${estado.conhecimento ? '✓' : '○'} Conhecimento`, estado.conhecimento ? 'ok' : '', COR_OBJETIVO.conhecimento),
   );
 
   const eu = estado.pers[estado.ativo];

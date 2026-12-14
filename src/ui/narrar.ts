@@ -21,7 +21,7 @@ export function narrar(ev: Evento): [string, Tom] | null {
     case 'PortaoImpedido': return [`O portão ${ev.sino.toUpperCase()} não fecha: há alguém no vão.`, ''];
     case 'AlavancaArmada': return [`Lado de ${MUNDO[ev.mundo]} da passagem ${PASSAGEM[ev.passagem]} armado.`, ''];
     case 'PassagemAberta': return [`A passagem ${PASSAGEM[ev.id]} abre. Conexões: ${ev.abertas}/${AJUSTE.capacidade}.`, 'forte'];
-    case 'Sobrecarga': return [`SOBRECARGA: ${ev.abertas} passagens abertas. A deriva acelera.`, 'ruim'];
+    case 'Sobrecarga': return [`SOBRECARGA: ${ev.abertas} passagens abertas, acima do que a Âncora sustenta. A deriva corre ${AJUSTE.taxaDeriva[Math.min(ev.abertas, AJUSTE.taxaDeriva.length - 1)]}× mais rápido enquanto passarem de ${AJUSTE.capacidade}.`, 'ruim'];
     case 'Atravessou': return [`${NOME[ev.quem]} atravessa a ${PASSAGEM[ev.id]} para ${MUNDO[ev.para]}.`, ''];
     case 'PassagemSelada': return [`A passagem ${PASSAGEM[ev.id]} foi selada. Não abre mais.`, 'forte'];
     case 'SuprimentosGarantidos': return ['Os dois juntos nas placas: o celeiro abre. Suprimentos garantidos.', 'forte'];
@@ -69,3 +69,10 @@ export function epilogo(r: Resumo): { titulo: string; itens: string[] } {
     : 'Caelan e Lyara terminaram em mundos diferentes, sem passagem entre eles.');
   return { titulo, itens };
 }
+
+/** O que se vê ao entrar numa câmara fechada: descrição do lugar, não instrução. */
+export const AO_ENTRAR: Record<'suprimentos' | 'familias' | 'conhecimento', string> = {
+  suprimentos: 'Câmara do celeiro, em Elyndor. Duas placas no chão; o mecanismo é pesado demais para uma pessoa só.',
+  familias: 'Abrigo de Vaelora. As famílias estão presas aqui dentro. A alavanca E abre o abrigo; a única saída é a passagem por onde você entrou.',
+  conhecimento: 'Ruína de Vaelora. Uma inscrição cobre a parede, numa escrita antiga.',
+};

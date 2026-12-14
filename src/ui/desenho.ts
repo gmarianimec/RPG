@@ -1,5 +1,5 @@
 import { celulaEm, portaoAberto } from '../motor/motor';
-import { outroMundo } from '../motor/mapas';
+import { camaras, outroMundo, type Camara, type Objetivo } from '../motor/mapas';
 import type { Estado, Mapa, Mundo, Quem } from '../motor/tipos';
 
 export interface Vista {
@@ -13,6 +13,16 @@ const COR = {
   quem: { caelan: '#6fbf73', lyara: '#f0954b' } as Record<Quem, string>,
 };
 const TITULO = { E: 'ELYNDOR', V: 'VAELORA' };
+
+/** Cor de cada objetivo: a mesma na câmara do mapa e no topo da tela. */
+export const COR_OBJETIVO: Record<Objetivo, string> = { suprimentos: '#d98fb4', familias: '#e58b4a', conhecimento: '#a98be0' };
+const ROTULO: Record<Objetivo, string> = { suprimentos: 'Suprimentos', familias: 'Famílias', conhecimento: 'Conhecimento' };
+const cacheCamaras = new WeakMap<Mapa, Camara[]>();
+export function camarasDe(mapa: Mapa): Camara[] {
+  let c = cacheCamaras.get(mapa);
+  if (!c) { c = camaras(mapa); cacheCamaras.set(mapa, c); }
+  return c;
+}
 
 export function desenhar(cv: HTMLCanvasElement, e: Estado, mapa: Mapa, soUm: boolean): Vista {
   const dpr = window.devicePixelRatio || 1;
@@ -130,6 +140,22 @@ function desenharMundo(g: CanvasRenderingContext2D, e: Estado, mapa: Mapa, m: Mu
           break;
       }
     }
+  }
+
+  // câmaras fechadas: área tingida com a cor do objetivo e o nome dele sobre a parede de cima
+  for (const cam of camarasDe(mapa)) {
+    if (cam.mundo !== m) continue;
+    const cor = COR_OBJETIVO[cam.objetivo];
+    g.fillStyle = cor; g.globalAlpha = (ativo ? 1 : 0.78) * 0.16;
+    for (const p of cam.celulas) g.fillRect(ox + p.x * s, oy + p.y * s, s, s);
+    g.globalAlpha = ativo ? 1 : 0.78;
+    const xs = cam.celulas.map((p) => p.x), ys = cam.celulas.map((p) => p.y);
+    const cx = ox + ((Math.min(...xs) + Math.max(...xs) + 1) / 2) * s, ty = oy + Math.min(...ys) * s - s / 2;
+    g.font = `700 ${Math.max(9, Math.min(12, Math.round(s * 0.55)))}px system-ui, sans-serif`;
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    const w = g.measureText(ROTULO[cam.objetivo]).width + 8;
+    g.fillStyle = 'rgba(15,17,20,.85)'; g.fillRect(cx - w / 2, ty - 7, w, 14);
+    g.fillStyle = cor; g.fillText(ROTULO[cam.objetivo], cx, ty + 1);
   }
 
   // personagens deste mundo; e o "eco" de quem está no outro, na célula correspondente

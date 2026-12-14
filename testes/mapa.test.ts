@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { ESTACAO, posicoes } from '../src/motor/mapas';
+import { camaras, ESTACAO, posicoes } from '../src/motor/mapas';
 import { caminho, criarEstado } from '../src/motor/motor';
 import type { Celula } from '../src/motor/tipos';
 import { L } from './apoio';
@@ -37,5 +37,12 @@ describe('mapa da Estação', () => {
     expect(caminho(e, ESTACAO, 'caelan', L.alavanca('E', 'b').x, L.alavanca('E', 'b').y)).toBeNull();
     expect(caminho(e, ESTACAO, 'caelan', L.alavanca('E', 'c').x, L.alavanca('E', 'c').y)).toBeNull();
     expect(caminho(e, ESTACAO, 'lyara', L.alavanca('V', 'c').x, L.alavanca('V', 'c').y)).toBeNull();
+  });
+});
+
+describe('câmaras', () => {
+  test('há uma câmara fechada por objetivo, cada uma com sua passagem', () => {
+    const cs = camaras(ESTACAO).map((c) => `${c.objetivo}:${c.mundo}:${c.passagem}`).sort();
+    expect(cs).toEqual(['conhecimento:V:c', 'familias:V:b', 'suprimentos:E:a']);
   });
 });

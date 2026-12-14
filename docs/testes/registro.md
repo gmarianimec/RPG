@@ -16,3 +16,16 @@ A partir de 14/12/2026 o relatório também registra:
 - cada travessia;
 - o que foi selado;
 - quantas vezes o jogador desfez.
+
+### 14/12/2026 — respostas do produtor depois da 1ª partida
+
+- "Atravessei, mas pouco teve utilidade." Quem atravessava não percebia que tinha entrado num lugar com objetivo.
+- Percebeu a sobrecarga e a barra de deriva, e mesmo assim seguiu com as três passagens abertas.
+
+Mudança (3ª publicação, decisão 33):
+- as câmaras dos objetivos ficam tingidas e com o nome do objetivo no mapa;
+- ao entrar numa câmara, uma linha descreve o lugar;
+- a mensagem de sobrecarga diz quanto a deriva acelera e até quando;
+- a introdução diz que cada objetivo fica numa área colorida.
+
+A sequência da solução continua escondida.
